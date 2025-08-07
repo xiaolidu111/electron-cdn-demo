@@ -1,0 +1,15 @@
+appId: com.electron.react.ts.app
+productName: Electron React TS App
+files:
+  - dist/**/*
+  - package.json
+directories:
+  output: release
+mac:
+  category: public.app-category.developer-tools
+  target: zip
+win:
+  target: portable
+linux:
+  category: Development
+  target: AppImage

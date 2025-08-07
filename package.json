@@ -1,0 +1,64 @@
+{
+  "name": "electron-react-ts-app",
+  "version": "1.0.0",
+  "description": "Electron应用程序使用React、TypeScript和Webpack",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "yarn build && electron .",
+    "build": "webpack --config webpack.config.js",
+    "dev": "concurrently \"webpack --config webpack.config.js --watch\" \"electron .\"",
+    "pack": "electron-builder --dir",
+    "dist": "yarn build && electron-builder",
+    "dist:mac": "yarn build && electron-builder --mac --publish never",
+    "dist:win": "yarn build && electron-builder --win",
+    "dist:linux": "yarn build && electron-builder --linux"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "typescript",
+    "webpack"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "concurrently": "^8.2.0",
+    "css-loader": "^6.8.1",
+    "electron": "^25.3.1",
+    "electron-builder": "^26.0.12",
+    "html-webpack-plugin": "^5.5.3",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.electron.react.ts.app",
+    "productName": "Electron React TS App",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": ["zip"]
+    },
+    "win": {
+      "target": ["portable"]
+    },
+    "linux": {
+      "category": "Development",
+      "target": ["AppImage"]
+    }
+  }
+}
